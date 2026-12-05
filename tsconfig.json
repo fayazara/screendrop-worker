@@ -1,11 +1,17 @@
 {
-  "include": ["**/*.ts", "**/*.tsx", "eslint.config.js", "vite.config.js"],
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".cloudflare/types/**/*.d.ts",
+    "eslint.config.js",
+    "vite.config.js"
+  ],
   "compilerOptions": {
     "target": "ES2022",
     "jsx": "react-jsx",
     "module": "ESNext",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["./worker-configuration.d.ts", "node", "vite/client"],
+    "types": ["node", "vite/client"],
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,

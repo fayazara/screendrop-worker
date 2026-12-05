@@ -6,6 +6,10 @@ import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "vite"
 
 export default defineConfig({
+  // `cf dev` does not forward flags like --port to Vite, so set them here.
+  server: {
+    port: 3000,
+  },
   resolve: {
     tsconfigPaths: true,
   },
@@ -16,4 +20,12 @@ export default defineConfig({
     tanstackStart(),
     viteReact(),
   ],
+  environments: {
+    // Worker source maps, uploaded by `cf deploy` for readable stack traces.
+    ssr: {
+      build: {
+        sourcemap: true,
+      },
+    },
+  },
 })
