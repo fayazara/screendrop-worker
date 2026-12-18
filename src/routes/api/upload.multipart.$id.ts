@@ -76,6 +76,9 @@ async function handle(request: Request, id: string) {
         return json({ error: "The upload or parts list is invalid" }, 400);
       }
     }
+    // R2 can return the completed object without its custom metadata.
+    if (!object.customMetadata?.uploadMetadata)
+      object = (await env.BUCKET.head(key)) ?? object;
     const metadata = object.customMetadata?.uploadMetadata;
     if (!metadata) return json({ error: "Upload metadata is missing" }, 400);
     const fields = JSON.parse(metadata) as Pick<
